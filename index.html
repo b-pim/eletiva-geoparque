@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a2416">
+  <title>Expedição Geoparque Corumbataí</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="canvas" aria-label="Mapa do Geoparque Corumbataí"></canvas>
+
+    <div id="carregando" class="tela">
+      <div class="caixa-carregando">
+        <p class="titulo-pequeno">Expedição Geoparque Corumbataí</p>
+        <div class="barra-carregando"><span id="barra-progresso"></span></div>
+        <p id="carregando-texto">Preparando a expedição...</p>
+      </div>
+    </div>
+
+    <section id="tela-inicio" class="tela" hidden>
+      <div class="inicio-caixa">
+        <p class="sobre-titulo">Eletiva Geoparque Corumbataí • 2026</p>
+        <h1>Expedição<br><span>Geoparque Corumbataí</span></h1>
+        <p class="inicio-texto">
+          Explore o mapa, encontre os cinco campos de estudo e descubra as rochas,
+          os fósseis e as paisagens que contam a história da Bacia do Paraná.
+        </p>
+        <div class="inicio-menu">
+          <button id="btn-iniciar" class="botao-principal">Iniciar expedição</button>
+          <button id="btn-continuar" hidden>Continuar expedição</button>
+          <button id="btn-recomecar" hidden>Recomeçar do zero</button>
+          <button id="btn-como-jogar">Como jogar</button>
+        </div>
+        <p class="inicio-creditos">Professores: Gabriel Duque (Geografia) e Bruno Pim (Física)</p>
+      </div>
+    </section>
+
+    <div id="hud" hidden>
+      <div class="hud-caixa">
+        <span class="hud-rotulo">Campos visitados</span>
+        <span id="hud-progresso">0/5</span>
+        <div id="hud-pips" class="hud-pips" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <div class="hud-botoes">
+        <button id="btn-ajuda" title="Como jogar" aria-label="Como jogar">?</button>
+        <button id="btn-som" title="Ligar/desligar som" aria-label="Ligar ou desligar som">♪</button>
+        <button id="btn-tela-cheia" title="Tela cheia" aria-label="Tela cheia">⛶</button>
+      </div>
+    </div>
+
+    <div id="dica" class="dica" hidden>
+      <span class="tecla">E</span>
+      <span id="dica-texto">Abrir campo</span>
+    </div>
+
+    <div id="controles-toque">
+      <div class="dpad">
+        <button class="dpad-btn dpad-cima" data-dir="up" aria-label="Subir">▲</button>
+        <button class="dpad-btn dpad-esq" data-dir="left" aria-label="Esquerda">◀</button>
+        <button class="dpad-btn dpad-baixo" data-dir="down" aria-label="Descer">▼</button>
+        <button class="dpad-btn dpad-dir" data-dir="right" aria-label="Direita">▶</button>
+      </div>
+      <button id="btn-acao" data-acao aria-label="Interagir">A</button>
+    </div>
+
+    <div id="modal" class="overlay" hidden>
+      <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+        <header class="modal-topo">
+          <div id="modal-numero" class="modal-numero">1</div>
+          <div class="modal-cabecalho-texto">
+            <h2 id="modal-titulo">Campo</h2>
+            <p id="modal-subtitulo">Subtítulo</p>
+          </div>
+          <button id="modal-fechar" class="botao-fechar" aria-label="Fechar card">×</button>
+        </header>
+        <nav id="modal-abas" class="abas" aria-label="Seções do campo">
+          <button data-aba="relatos" class="aba ativa">Relatos</button>
+          <button data-aba="fotos" class="aba">Fotos</button>
+          <button data-aba="localizacao" class="aba">Localização</button>
+          <button data-aba="geologia" class="aba">Geologia</button>
+        </nav>
+        <div id="modal-conteudo" class="modal-conteudo"></div>
+      </div>
+    </div>
+
+    <div id="lightbox" class="overlay" hidden>
+      <div class="lightbox-caixa" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+        <button id="lightbox-fechar" class="botao-fechar" aria-label="Fechar foto">×</button>
+        <img id="lightbox-img" alt="">
+        <p id="lightbox-legenda"></p>
+      </div>
+    </div>
+
+    <div id="tela-ajuda" class="overlay" hidden>
+      <div class="ajuda-caixa" role="dialog" aria-modal="true" aria-labelledby="ajuda-titulo">
+        <button id="ajuda-fechar" class="botao-fechar" aria-label="Fechar ajuda">×</button>
+        <h2 id="ajuda-titulo">Como jogar</h2>
+        <div class="ajuda-conteudo">
+          <p><strong>Objetivo:</strong> visite os cinco campos de estudo do Geoparque Corumbataí.</p>
+          <ul>
+            <li><strong>PC:</strong> setas ou WASD para andar; <strong>E</strong> ou <strong>Enter</strong> para abrir o card.</li>
+            <li><strong>Celular:</strong> use o direcional e o botão <strong>A</strong>.</li>
+            <li>Chegue perto de uma placa e abra o card para marcar o campo como visitado.</li>
+            <li><strong>M</strong> ativa o modo de ajuste dos marcadores no mapa.</li>
+            <li><strong>F</strong> alterna a tela cheia; <strong>Esc</strong> fecha janelas.</li>
+          </ul>
+          <p class="ajuda-nota">
+            As abas de cada card trazem os relatos dos alunos, fotos, localização e uma
+            síntese geológica revisada. As idades e classificações dos relatos podem variar;
+            a aba Geologia apresenta a informação de referência.
+          </p>
+          <p class="ajuda-creditos">Professores: Gabriel Duque (Geografia) e Bruno Pim (Física)</p>
+        </div>
+        <button id="ajuda-ok" class="botao-principal">Entendi</button>
+      </div>
+    </div>
+
+    <div id="tela-final" class="overlay" hidden>
+      <div class="final-caixa" role="dialog" aria-modal="true" aria-labelledby="final-titulo">
+        <div class="final-selo">★</div>
+        <h2 id="final-titulo">Expedição concluída!</h2>
+        <p id="final-texto">Você visitou os cinco campos da Eletiva Geoparque Corumbataí.</p>
+        <ul id="final-lista" class="final-lista"></ul>
+        <p class="final-creditos">Professores: Gabriel Duque (Geografia) e Bruno Pim (Física)</p>
+        <div class="final-botoes">
+          <button id="btn-jogar-novamente" class="botao-principal">Jogar novamente</button>
+          <button id="btn-menu-inicial">Menu inicial</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="debug" class="debug" hidden>
+      <div class="debug-topo">
+        <strong>Modo de ajuste</strong>
+        <button id="debug-fechar" aria-label="Fechar modo de ajuste">×</button>
+      </div>
+      <p>Clique em um marcador e depois no mapa para reposicioná-lo.</p>
+      <pre id="debug-info"></pre>
+      <div class="debug-botoes">
+        <button id="debug-copiar">Copiar posições</button>
+        <button id="debug-limpar">Voltar ao início</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>Este jogo precisa de JavaScript ativado para funcionar.</noscript>
+
+  <script src="js/dados.js"></script>
+  <script src="js/entrada.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/jogo.js"></script>
+</body>
+</html>
