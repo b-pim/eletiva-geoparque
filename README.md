@@ -86,8 +86,9 @@ O jogo não usa CDN, bibliotecas externas, build ou servidor. Todos os arquivos 
 
 ## Créditos
 
-- **Gabriel Duque** — Geografia
-- **Bruno Pim** — Física
+**Aplicativo:** desenvolvido por Profº Bruno Pim (Física — E.E. Silvia Aparecida Bueno Ortolan).
+
+**Eletiva Geoparque Corumbataí:** Profº Gabriel Duque (Geografia — E.E. Silvia Aparecida Bueno Ortolan), Profº Bruno Pim (Física — E.E. Silvia Aparecida Bueno Ortolan), Profº Rodolfo Schiavon (Geologia — UNESP Rio Claro) e Profº Matheus Lisboa (Geologia — UNESP Rio Claro).
 
 E.E. Silvia Aparecida Bueno Ortolan — Ipeúna/SP
 

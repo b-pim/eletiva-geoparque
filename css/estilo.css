@@ -229,6 +229,10 @@ button:focus-visible {
   line-height: 1.5;
 }
 
+.inicio-creditos p {
+  margin: 0 0 6px;
+}
+
 #hud {
   position: absolute;
   top: max(12px, env(safe-area-inset-top));

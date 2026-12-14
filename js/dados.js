@@ -2,7 +2,15 @@ window.GEOPARQUE = {
   titulo: "Expedição Geoparque Corumbataí",
   subtitulo: "Eletiva Geoparque Corumbataí • 2026",
   escola: "E.E. Silvia Aparecida Bueno Ortolan — Ipeúna/SP",
-  professores: "Gabriel Duque (Geografia) e Bruno Pim (Física)",
+  creditos: {
+    aplicativo: "Profº Bruno Pim (Física — E.E. Silvia Aparecida Bueno Ortolan)",
+    eletiva: [
+      "Profº Gabriel Duque (Geografia — E.E. Silvia Aparecida Bueno Ortolan)",
+      "Profº Bruno Pim (Física — E.E. Silvia Aparecida Bueno Ortolan)",
+      "Profº Rodolfo Schiavon (Geologia — UNESP Rio Claro)",
+      "Profº Matheus Lisboa (Geologia — UNESP Rio Claro)"
+    ]
+  },
   mapa: "assets/mapa/mapa.jpg",
   sprite: "assets/personagem/player.png",
   mundo: { largura: 1016, altura: 1486 },
